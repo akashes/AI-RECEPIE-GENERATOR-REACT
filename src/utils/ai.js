@@ -47,22 +47,42 @@ You are an assistant that receives a list of ingredients that a user has and sug
 
 // Make sure you set an environment variable in Scrimba 
 // for HF_ACCESS_TOKEN
-const hf = new HfInference(import.meta.env.VITE_HF_ACCESS_TOKEN)
+// const hf = new HfInference(import.meta.env.VITE_HF_ACCESS_TOKEN)
+// console.log(hf)
+// export async function getRecipeFromMistral(ingredientsArr) {
+//     console.log('inside util')
+//     console.log(ingredientsArr)
+//     const ingredientsString = ingredientsArr.join(", ")
+//     try {
+//         const response = await hf.chatCompletion({
+//             model: "mistralai/Mixtral-8x7B-Instruct-v0.1",
+//             messages: [
+//                 { role: "system", content: SYSTEM_PROMPT },
+//                 { role: "user", content: `I have ${ingredientsString}. Please give me a recipe you'd recommend I make!` },
+//             ],
+//             max_tokens: 1024,
+//         })
+//         return response.choices[0].message.content
+//     } catch (err) {
+//         console.log(err)
+//         console.error(err.message)
+//     }
+// }
 
-export async function getRecipeFromMistral(ingredientsArr) {
-    console.log('inside util')
-    const ingredientsString = ingredientsArr.join(", ")
-    try {
-        const response = await hf.chatCompletion({
-            model: "mistralai/Mixtral-8x7B-Instruct-v0.1",
-            messages: [
-                { role: "system", content: SYSTEM_PROMPT },
-                { role: "user", content: `I have ${ingredientsString}. Please give me a recipe you'd recommend I make!` },
-            ],
-            max_tokens: 1024,
-        })
-        return response.choices[0].message.content
-    } catch (err) {
-        console.error(err.message)
-    }
+export async function getRecipeFromHuggingFace(ingredientsArr) {
+  const hf = new HfInference(import.meta.env.VITE_HF_ACCESS_TOKEN)
+  const ingredientsString = ingredientsArr.join(", ")
+  try {
+    const response = await hf.chatCompletion({
+      model: "HuggingFaceTB/SmolLM3-3B",
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        { role: "user", content: `I have ${ingredientsString}. Please give me a recipe you'd recommend I make!` },
+      ],
+      max_tokens: 1024,
+    })
+    return response.choices[0].message.content
+  } catch (err) {
+    console.error("HuggingFace chatCompletion error:", err)
+  }
 }

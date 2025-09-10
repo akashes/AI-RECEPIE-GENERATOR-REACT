@@ -6,7 +6,8 @@ import Recepie from './Recepie';
 import Ingredients from './Ingredients';
 import { useRef } from 'react';
 import GetRecepie from './GetRecepie';
-import { getRecipeFromMistral } from '../utils/ai.js';
+import { getRecipeFromHuggingFace } from '../utils/ai';
+// import { getRecipeFromMistral } from '../utils/ai.js';
 const Main = () => {
 
   const [ingredients,setIngredients]=useState([])
@@ -22,7 +23,7 @@ const Main = () => {
   const generateRecepie=async()=>{
     setFetching(true)
   
-   const res = await getRecipeFromMistral(ingredients)
+   const res = await getRecipeFromHuggingFace(ingredients)
    console.log(res)
    setResult(res)
    setFetching(false)
